@@ -13,17 +13,25 @@ struct ContentView: View {
     var body: some View {
         VStack {
             HeaderView()
+                .shadow(radius: 5)
             if showOrders {
                 OrderView(orders: orders)
-                    .background(.red)
             } else {
                 MenuItemView()
+                    .padding(5)
+                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
                 MenuView()
             }
-                
             Spacer()
         }
         .padding()
+        .background(
+            .linearGradient(
+                colors: [.cyan, Color("Surf"), Color("Sky")],
+                startPoint: .topLeading,
+                endPoint: .bottom
+            )
+        )
     }
 }
 

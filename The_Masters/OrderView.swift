@@ -11,16 +11,8 @@ struct OrderView: View {
     var orders: [Int]
 
     var body: some View {
-        VStack {
-            Label{
-                Text(129.99, format: .currency(code: "ZAR"))
-            } icon: {
-                Image(systemName: orders.isEmpty ? "cart" : "cart.circle.fill")
-            }
-            HStack {
-                Text("Order Pizza")
-                    .font(.title)
-            }
+        ZStack(alignment: .top) {
+                        
             ScrollView {
                 ForEach(orders, id: \.self) { order in
                     OrderRowView(order: order)
@@ -28,10 +20,27 @@ struct OrderView: View {
                         .padding(.horizontal, 7)
                 }
             }
+            .padding(.top, 69)
+
+            
+            HStack {
+                Text("Order Pizza")
+                    .font(.title)
+                Spacer()
+                Label{
+                    Text(129.99, format: .currency(code: "ZAR"))
+                } icon: {
+                    Image(systemName: orders.isEmpty ? "cart" : "cart.circle.fill")
+                }
+            }
+            .padding()
+            .background(.ultraThinMaterial)
         }
+        .background(Color("Surf"))
     }
 }
 
 #Preview {
     OrderView(orders:  [1,3,4,6])
+        
 }
