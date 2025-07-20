@@ -8,16 +8,19 @@
 import SwiftUI
 
 struct MenuItemView: View {
+    @State private var addedItem: Bool = false
+    @Binding var item: MenuItem
+    @ObservedObject var orders: OrderModel
     var body: some View {
         VStack {
             HStack {
-                Text("Margherrita Huli Pizza")
+                Text(item.name)
                     .font(.title)
                     .fontWeight(.semibold)
                     .foregroundStyle(.ultraThickMaterial)
                     .padding(.leading)
                 
-                if let image = UIImage(named: "0x_lg") {
+                if let image = UIImage(named: "\(item.id)_lg") {
                     Image(uiImage: image )
                         .resizable()
                         .scaledToFit()
@@ -41,10 +44,26 @@ struct MenuItemView: View {
 
             VStack(alignment: .leading) {
                 ScrollView {
-                    Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi ut erat quis quam egestas tempor in eu leo. Sed aliquam, ipsum ut auctor maximus, lacus tellus volutpat eros, nec dapibus ante tellus eget justo. Nam faucibus porttitor libero, a dignissim purus consectetur sit amet. Interdum et malesuada fames ac ante.")
+                    Text(item.description)
                         .font(.custom("Georgia", size: 18, relativeTo: .body))
                 }
             }
+            Button {
+                addedItem = true
+                orders.addOrder(item, quantity: 1)
+            } label: {
+                HStack {
+                    Text(item.price, format: .currency(code: "ZAR"))
+                    Image(systemName: addedItem ? "cart.fill.badge.plus": "cart.badge.plus")
+                }
+            }
+            .disabled(item.id < 0)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+            .background(.red)
+            .clipShape(RoundedRectangle(cornerRadius: 15))
+            .shadow(radius: 10, x: 8, y: 8)
+            .padding(.horizontal)
         }
         
     }
@@ -52,7 +71,6 @@ struct MenuItemView: View {
 
 #Preview {
     VStack {
-        MenuItemView()
+        MenuItemView(item: .constant(testMenuItem), orders: OrderModel())
     }
-    .padding()
 }

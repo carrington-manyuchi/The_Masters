@@ -8,29 +8,30 @@
 import SwiftUI
 
 struct OrderRowView: View {
-    var order: Int
+    @Binding var order: OrderItem
     var body: some View {
         HStack(alignment: .lastTextBaseline) {
             VStack(alignment: .leading) {
-                Text("Your order item  \(order)")
+                    Text(order.item.name)
                 HStack {
-                    Text("1 @")
-                    Text(122.00, format: .currency(code: "ZAR"))
+                    Text(order.quantity, format: .number)
+                    Text(order.item.price, format: .currency(code: "ZAR"))
                 }
             }
-            Spacer()
-            Text(122.00, format: .currency(code: "ZAR"))
-                .fontWeight(.semibold)
+            HStack {
+                Spacer()
+                Text(order.extPrice, format: .currency(code: "ZAR"))
+                    .fontWeight(.semibold)
+            }
         }
         .padding(.vertical, 8)
         .padding(.horizontal)
         .background(.ultraThinMaterial)
         .clipShape(RoundedRectangle(cornerRadius: 12))
-        .padding(.horizontal)
         .shadow(radius: 5, x: 8, y: 8)
     }
 }
 
 #Preview {
-    OrderRowView(order: 1)
+    OrderRowView(order: .constant(testOrderItem))
 }

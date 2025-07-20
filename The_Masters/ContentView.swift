@@ -8,19 +8,34 @@
 import SwiftUI
 
 struct ContentView: View {
-    var orders: [Int] =  [1,3,4,6]
-    var showOrders: Bool = true
+    var menu: [MenuItem]
+    @StateObject var orders: OrderModel =  OrderModel()
+    @State private var showOrders: Bool = true
+    @State private var addedItem: Bool = false
+    @State private var selectedItem: MenuItem = noMenuItem
     var body: some View {
         VStack {
             HeaderView()
                 .shadow(radius: 5)
+            HStack {
+                Text("\(orders.orderItems.count) orders")
+                Spacer()
+                Button {
+                    showOrders.toggle()
+                } label: {
+                    Image(systemName: showOrders ? "cart" : "menucard")
+                }
+            }
+            .foregroundStyle(.white)
+            .font(.title)
+            
             if showOrders {
                 OrderView(orders: orders)
             } else {
-                MenuItemView()
-                    .padding(5)
+                MenuItemView(item: $selectedItem, orders: orders)
+                    .padding()
                     .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 10))
-                MenuView()
+                MenuView(menu: menu, selectedItem: $selectedItem)
             }
             Spacer()
         }
@@ -36,7 +51,7 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentView(menu: MenuModel().menu)
 }
 
 

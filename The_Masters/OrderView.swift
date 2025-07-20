@@ -8,39 +8,49 @@
 import SwiftUI
 
 struct OrderView: View {
-    var orders: [Int]
-
+    @ObservedObject var orders: OrderModel
+    
     var body: some View {
-        ZStack(alignment: .top) {
-                        
-            ScrollView {
-                ForEach(orders, id: \.self) { order in
-                    OrderRowView(order: order)
-                        .padding(.bottom, 6)
-                        .padding(.horizontal, 7)
+        VStack {
+            ZStack(alignment: .top) {
+                
+                ScrollView {
+                    ForEach($orders.orderItems) { order in
+                        OrderRowView(order: order)
+                            .padding(.bottom, 6)
+                            .padding(.horizontal, 7)
+                    }
                 }
-            }
-            .padding(.top, 69)
-
-            
-            HStack {
-                Text("Order Pizza")
-                    .font(.title)
-                Spacer()
-                Label{
-                    Text(129.99, format: .currency(code: "ZAR"))
-                } icon: {
-                    Image(systemName: orders.isEmpty ? "cart" : "cart.circle.fill")
+                .padding(.top, 69)
+                
+                HStack {
+                    Text("Order Pizza")
+                        .font(.title)
+                    Spacer()
+                    Label{
+                        Text(orders.orderTotal, format: .currency(code: "ZAR"))
+                    } icon: {
+                        Image(systemName: orders.orderItems.isEmpty ? "cart" : "cart.circle.fill")
+                    }
                 }
+                .padding()
+                .background(.ultraThinMaterial)
             }
             .padding()
-            .background(.ultraThinMaterial)
+            
+            Button("Delete Order") {
+                if !orders.orderItems.isEmpty {orders.removeLast() }
+            }
+            .padding(.horizontal, 20)
+            .padding( 5)
+            .background(.regularMaterial, in: Capsule())
+            .padding()
         }
         .background(Color("Surf"))
     }
 }
 
 #Preview {
-    OrderView(orders:  [1,3,4,6])
-        
+    OrderView(orders: OrderModel())
+    
 }
