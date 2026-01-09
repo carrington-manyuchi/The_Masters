@@ -15,19 +15,9 @@ struct ContentView: View {
     @State private var selectedItem: MenuItem = noMenuItem
     var body: some View {
         VStack {
-            HeaderView()
+            HeaderView(orders: orders)
                 .shadow(radius: 5)
-            HStack {
-                Text("\(orders.orderItems.count) orders")
-                Spacer()
-                Button {
-                    showOrders.toggle()
-                } label: {
-                    Image(systemName: showOrders ? "cart" : "menucard")
-                }
-            }
-            .foregroundStyle(.white)
-            .font(.title)
+            StatusBarView(orders: orders, showOrders: $showOrders)
             
             if showOrders {
                 OrderView(orders: orders)
